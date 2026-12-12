@@ -5,6 +5,12 @@ export interface User {
   profile_picture?: string;
 }
 
+/** Toute requête vers API Gateway : un JSON dont `action` choisit la route. */
+export interface SocketAction {
+  action: string;
+  [key: string]: unknown;
+}
+
 interface UserStoreProps {
   user: User | null;
   socket: WebSocket | null;
@@ -15,9 +21,10 @@ interface UserStoreProps {
   setUser: (user: User | null) => void;
   setSocketState: (state: "opened" | "closed") => void;
   setIsConnecting: (isConnecting: boolean) => void;
+  send: (data: SocketAction) => void;
 }
 
-export const useUserStore = create<UserStoreProps>((set) => ({
+export const useUserStore = create<UserStoreProps>((set, get) => ({
   user: null,
   socket: null,
   socketState: "closed",
@@ -27,4 +34,8 @@ export const useUserStore = create<UserStoreProps>((set) => ({
   setUser: (data: User | null) => set({ user: data }),
   setSocketState: (state) => set({ socketState: state }),
   setIsConnecting: (isConnecting) => set({ isConnecting }),
+  send: (data) => {
+    const { socket } = get();
+    if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify(data));
+  },
 }));

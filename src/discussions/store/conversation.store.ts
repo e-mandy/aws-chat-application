@@ -1,21 +1,26 @@
 import { create } from "zustand";
 
+/** Un utilisateur tel que renvoyé par la route `listUsers`. */
 export interface Conversation {
-  user: string;
-  image_profile: string;
+  username: string;
+  online: boolean;
 }
 
 interface ConversationStoreProps {
-  conversationData: Conversation | null;
   conversations: Conversation[];
+  /** Pseudo de la personne avec qui on discute. */
+  selected: string | null;
 
-  getAllConversation: () => void;
+  setConversations: (conversations: Conversation[]) => void;
+  setSelected: (username: string | null) => void;
+  reset: () => void;
 }
 
-export const conversationStore = create<ConversationStoreProps>((set) => ({
-  conversationData: null,
-  getAllConversation: () => {
-    
-    set({ conversations: })
-  },
+export const useConversationStore = create<ConversationStoreProps>((set) => ({
+  conversations: [],
+  selected: null,
+
+  setConversations: (conversations) => set({ conversations }),
+  setSelected: (username) => set({ selected: username }),
+  reset: () => set({ conversations: [], selected: null }),
 }));
