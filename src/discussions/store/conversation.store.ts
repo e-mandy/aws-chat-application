@@ -15,6 +15,7 @@ interface ConversationStoreProps {
 export const conversationStore = create<ConversationStoreProps>((set) => ({
   conversationData: null,
   getAllConversation: () => {
-    //
+    
+    set({ conversations: })
   },
 }));

@@ -1,2 +1,9 @@
 @import "tailwindcss";
-@import "daisyui";
+@plugin "daisyui";
+
+@theme {
+  --color-background-global: #191919;
+
+  --font-poppins-sans: "Poppins", sans-serif;
+  --font-anton: "Anton", sans-serif;
+}
