@@ -9,7 +9,8 @@ interface UserStoreProps {
   user: User | null;
   socket: WebSocket | null;
 
-  setSocket: (socket: WebSocket) => void;
+  setSocket: (socket: WebSocket | null) => void;
+  setUser: (user: User | null) => void;
 }
 
 export const useUserStore = create<UserStoreProps>((set) => ({
@@ -17,4 +18,5 @@ export const useUserStore = create<UserStoreProps>((set) => ({
   socket: null,
 
   setSocket: (socket) => set({ socket: socket }),
+  setUser: (data: User | null) => set({ user: data }),
 }));
