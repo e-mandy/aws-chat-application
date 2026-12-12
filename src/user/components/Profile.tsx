@@ -8,7 +8,6 @@ function Profile() {
       </div>
       <div>
         <p className="text-lg">John Doe</p>
-        <span className="text-xs text-green-400">Connecté</span>
       </div>
     </div>
   );

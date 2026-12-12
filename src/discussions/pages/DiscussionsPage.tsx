@@ -1,12 +1,15 @@
 import Sidebar from "../../components/Sidebar";
+import MessagesContainer from "../../messages/components/MessagesContainer";
 
 const DiscussionsPage = () => {
   return (
-    <div className="w-full h-screen flex">
-      <div className="h-full w-85 ">
+    <div className="w-full flex h-full">
+      <div className="w-85 flex h-full">
         <Sidebar />
       </div>
-      <div className="flex-1 bg-blue-900"></div>
+      <div className="flex-1 bg-black">
+        <MessagesContainer />
+      </div>
     </div>
   );
 };
