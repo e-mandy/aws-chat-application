@@ -1,5 +1,6 @@
 import { Route, Routes } from "react-router";
 import ProfileInformation from "./user/pages/ProfileInformation";
+import { Toaster } from "react-hot-toast";
 
 function App() {
   return (
@@ -7,6 +8,7 @@ function App() {
       <Routes>
         <Route path="/accueil" element={<ProfileInformation />}></Route>
       </Routes>
+      <Toaster />
     </div>
   );
 }
