@@ -4,14 +4,15 @@ import { useUser } from "../hooks/user.hooks";
 
 const ProfileInformation = () => {
   const [pseudo, setPseudo] = useState<string>("");
-  const { create_user } = useUser();
+  const { create_user, isConnecting } = useUser();
 
-  const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    create_user({ username: pseudo });
-    setPseudo("");
+    const success = await create_user({ username: pseudo });
+    if (success) setPseudo("");
   };
+
   return (
     <div className="max-w-120 bg-background-global/50 shadow-sm shadow-white rounded-lg flex flex-col items-center px-6 py-10">
       <div className="size-14 rounded-full overflow-hidden mb-4">
@@ -45,9 +46,10 @@ const ProfileInformation = () => {
 
         <button
           type="submit"
-          className="w-full bg-blue-600 py-2 rounded-lg font-bold cursor-pointer"
+          disabled={isConnecting}
+          className="w-full bg-blue-600 py-2 rounded-lg font-bold cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
         >
-          Soumettre
+          {isConnecting ? "Connexion..." : "Soumettre"}
         </button>
       </form>
     </div>
